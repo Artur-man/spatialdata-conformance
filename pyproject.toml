@@ -1,0 +1,52 @@
+[build-system]
+requires = ["hatchling", "hatch-vcs"]
+build-backend = "hatchling.build"
+
+[project]
+name = "spatialdata_conformance"
+description = "Conformance testing platform for spatialdata implementations"
+authors = [
+    {name = "Artür Manukyan"},
+]
+maintainers = [
+    {name = "Artür Manukyan", email = "artur-man@hotmail.com"},
+]
+# urls.Documentation = "https://spatialdata.scverse.org/en/latest"
+urls.Source = "https://github.com/Artur-man/spatialdata-conformance.git"
+urls.Home-page = "https://github.com/Artur-man/spatialdata-conformance.git"
+requires-python = ">=3.11"
+dynamic= [
+  "version" # allow version to be set by git tags
+]
+license = {file = "LICENSE"}
+readme = "README.md"
+dependencies = [
+    "spatialdata"
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest",
+]
+
+[project.scripts]
+spatialdata-conformance = "spatialdata_conformance:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ['src/spatialdata_conformance']
+
+[tool.hatch.version]
+source = "vcs"
+
+[tool.ruff]
+exclude = [
+    ".git",
+    ".tox",
+    "__pycache__",
+    "build",
+    "docs/_build",
+    "dist",
+    "setup.py",
+
+]
+target-version = "py313"
